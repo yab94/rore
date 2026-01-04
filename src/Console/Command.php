@@ -1,0 +1,13 @@
+<?php
+
+namespace Rore\Console;
+
+#[\Attribute(\Attribute::TARGET_METHOD)]
+class Command
+{
+    public function __construct(
+        public readonly string $name,
+        public readonly string $description,
+    ) {
+    }
+}

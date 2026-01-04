@@ -1,0 +1,12 @@
+vendor/
+coverage/
+.phpunit.cache/
+.git/
+.gitignore
+.idea/
+.vscode/
+*.log
+README.md
+docker-compose.yml
+Makefile
+.dockerignore

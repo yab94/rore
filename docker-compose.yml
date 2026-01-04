@@ -1,0 +1,22 @@
+services:
+  php:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: rore-php
+    volumes:
+      - .:/app
+    working_dir: /app
+    command: tail -f /dev/null
+    
+  test:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - .:/app
+    working_dir: /app
+    profiles:
+      - test
+    entrypoint: []
+    command: sh -c "if [ ! -d vendor ]; then composer install; fi && composer dump-autoload && vendor/bin/phpunit"
