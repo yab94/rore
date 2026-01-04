@@ -6,8 +6,10 @@ namespace Rore;
 
 abstract class AbstractApplication
 {
-    public function __construct(readonly array $server) 
-    {
+    public function __construct(
+        readonly array $server,
+        readonly ?\Closure $exceptionHandler = null,
+    ) {
         $this->registerErrorHandler();
     }
     
@@ -24,7 +26,7 @@ abstract class AbstractApplication
             throw new \ErrorException($message, 0, $severity, $file, $line);
         });
         
-        set_exception_handler(function (\Throwable $e) {
+        $handler = $this->exceptionHandler ?? function (\Throwable $e) {
             error_log(sprintf(
                 "[%s] %s in %s:%d",
                 get_class($e),
@@ -36,6 +38,8 @@ abstract class AbstractApplication
             http_response_code(500);
             echo "Internal Server Error";
             exit(1);
-        });
+        };
+        
+        set_exception_handler($handler);
     }
 }

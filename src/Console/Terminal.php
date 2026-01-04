@@ -12,6 +12,13 @@ final class Terminal extends AbstractApplication
     private array $commands = [];
     private array $handlers = [];
 
+    public function __construct(
+        array $server,
+        ?\Closure $exceptionHandler = null,
+    ) {
+        parent::__construct($server, $exceptionHandler);
+    }
+
     static public function fromGlobals(): static
     {
         return new static($_SERVER);

@@ -19,8 +19,9 @@ final class Router extends AbstractApplication
         readonly array $cookies,
         readonly array $files,
         readonly array $headers,
+        ?\Closure $exceptionHandler = null,
     ) {
-        parent::__construct($server);
+        parent::__construct($server, $exceptionHandler);
     }
 
     static public function fromGlobals(): static
