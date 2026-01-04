@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Rore\Console;
 
 #[\Attribute(\Attribute::TARGET_METHOD)]

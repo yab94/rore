@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Rore\Console;
 
 use Rore\AbstractApplication;
@@ -32,7 +34,7 @@ final class Terminal extends AbstractApplication
     {
         $commandName = $command->name ?? $this->getDefaultCommandName($method);
 
-        $this->commands[$commandName] = $commandName;
+        $this->commands[$commandName] = $command;
         $this->handlers[$commandName] = $method;
     }
 
@@ -53,14 +55,22 @@ final class Terminal extends AbstractApplication
 
         $commandName = array_shift($args);
 
-        if (!isset($this->commands[$commandName])) {
+        if (!isset($this->handlers[$commandName])) {
             echo "Command '$commandName' not found.\n";
             return;
         }
 
-        $handlerMethod = $this->handlers[$this->commands[$commandName]];
+        $handlerMethod = $this->handlers[$commandName];
         $controllerClass = $handlerMethod->getDeclaringClass()->getName();
         $controller = new $controllerClass($this);
         $handlerMethod->invokeArgs($controller, $args);
+    }
+
+    public function usage(): void
+    {
+        echo "Available commands:\n\n";
+        foreach ($this->commands as $name => $command) {
+            echo "  $name\t{$command->description}\n";
+        }
     }
 }

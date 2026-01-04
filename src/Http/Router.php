@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Rore\Http;
 
 use Rore\AbstractApplication;
@@ -59,25 +61,22 @@ final class Router extends AbstractApplication
         return $method->getDeclaringClass()->getName().'.'.$method->getName();
     }
 
-    public function url(string $routeName, array $params = [], array $queryParams = []): string
+    public function url(string $routeName, array $params = [], array $queryParams = [], string $method = 'GET'): string
     {
-        $path = array_search($routeName, $this->routes['GET']) ?? null;
+        $path = array_search($routeName, $this->routes[$method] ?? []) ?? null;
 
         if (!$path) {
             throw new \InvalidArgumentException("Route '{$routeName}' not found");
         }
 
-        // Replace path parameters with actual values
         foreach ($params as $key => $value) {
             $path = str_replace('{' . $key . '}', (string)$value, $path);
         }
 
-        // Check if there are still unreplaced parameters
         if (preg_match('/\{[^}]+\}/', $path)) {
             throw new \InvalidArgumentException("Missing parameters for route '{$routeName}'");
         }
 
-        // Append query parameters if any
         if (!empty($queryParams)) {
             $path .= '?' . http_build_query($queryParams);
         }
